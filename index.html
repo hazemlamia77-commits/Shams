@@ -4,173 +4,194 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="شمس لتأجير السيارات الفخمة في دمشق، أبو رمانة، ساحة النجمة. أسطول GMC و Cadillac مع تأمين شامل وحجز سريع عبر واتساب.">
+  <meta name="theme-color" content="#050505">
   <title>Shams Rent Cars | شمس لتأجير السيارات الفخمة</title>
   <link rel="icon" href="assets/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
+<!-- Intro: logo animation -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-logo">
+    <img src="assets/logo.jpg" alt="">
+    <span class="intro-sweep"></span>
+  </div>
+  <div class="intro-bar"><span></span></div>
+</div>
+
+<div class="scroll-progress" id="progress"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
 <header class="site-header" id="top">
   <nav class="nav container">
     <a href="#top" class="brand">
-      <img src="assets/logo.jpg" alt="شعار شمس لتأجير السيارات">
-      <span>Shams Rent Cars</span>
+      <img src="assets/logo.jpg" alt="شعار شمس">
+      <span class="brand-text">Shams <em>Rent Cars</em></span>
     </a>
-    <button class="menu-toggle" aria-label="القائمة" aria-expanded="false">☰</button>
+    <button class="menu-toggle" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
     <ul class="nav-links">
       <li><a href="#fleet">الأسطول</a></li>
       <li><a href="#services">خدماتنا</a></li>
       <li><a href="#why">لماذا شمس</a></li>
       <li><a href="#locations">فروعنا</a></li>
-      <li><a href="#contact">تواصل معنا</a></li>
+      <li><a href="#contact" class="nav-cta">احجز الآن</a></li>
     </ul>
   </nav>
 </header>
 
-<section class="hero">
-  <div class="hero-bg" aria-hidden="true"></div>
+<section class="hero" id="hero">
+  <div class="hero-bg" data-parallax="0.25" style="background-image:url('assets/hero-bg.jpg')"></div>
+  <div class="hero-overlay"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
   <div class="container hero-inner">
-    <img class="hero-logo" src="assets/logo.jpg" alt="Shams Rent Cars">
-    <p class="eyebrow">تأجير سيارات فاخرة في سوريا</p>
-    <h1>القيادة بأناقة<br><span class="gold-text">تبدأ من شمس</span></h1>
-    <p class="lead">أسطول مختار من سيارات GMC و Cadillac الفاخرة، بأسعار واضحة، وتأمين شامل، وخدمة سريعة على مدار الساعة.</p>
-    <div class="cta-row">
-      <a class="btn btn-gold" href="https://wa.me/963998271271" target="_blank" rel="noopener">احجز عبر واتساب</a>
-      <a class="btn btn-outline" href="#fleet">شاهد الأسطول</a>
+    <div class="hero-text">
+      <div class="hero-logo-wrap">
+        <img class="hero-logo" src="assets/logo.jpg" alt="Shams Rent Cars">
+        <span class="hero-logo-ring"></span>
+      </div>
+      <p class="eyebrow reveal-up">تأجير سيارات فاخرة في سوريا</p>
+      <h1 class="reveal-up delay-1">القيادة بأناقة<br><span class="gold-text shine">تبدأ من شمس</span></h1>
+      <p class="lead reveal-up delay-2">أسطول مختار من سيارات GMC و Cadillac الفاخرة، بأسعار واضحة، وتأمين شامل، وخدمة سريعة على مدار الساعة.</p>
+      <div class="cta-row reveal-up delay-3">
+        <a class="btn btn-gold magnetic" href="https://wa.me/963998271271" target="_blank" rel="noopener"><span>احجز عبر واتساب</span></a>
+        <a class="btn btn-outline" href="#fleet"><span>شاهد الأسطول</span></a>
+      </div>
+      <ul class="stats reveal-up delay-4">
+        <li><strong data-count="54">0</strong><strong class="plus">K+</strong><span>متابع</span></li>
+        <li><strong data-count="3">0</strong><span>فروع في دمشق</span></li>
+        <li><strong>24/7</strong><span>خدمة وحجز</span></li>
+      </ul>
     </div>
-    <ul class="stats">
-      <li><strong>+54K</strong><span>متابع</span></li>
-      <li><strong>3</strong><span>فروع في دمشق</span></li>
-      <li><strong>24/7</strong><span>خدمة وحجز</span></li>
-    </ul>
   </div>
+
+  <a href="#fleet" class="scroll-hint" aria-label="انتقل للأسفل"><span></span></a>
 </section>
 
-<section class="section" id="fleet">
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>GMC YUKON</span><i>✦</i><span>CADILLAC ESCALADE</span><i>✦</i><span>GMC DENALI</span><i>✦</i><span>تأمين شامل</span><i>✦</i><span>تسليم لحد الباب</span><i>✦</i>
+    <span>GMC YUKON</span><i>✦</i><span>CADILLAC ESCALADE</span><i>✦</i><span>GMC DENALI</span><i>✦</i><span>تأمين شامل</span><i>✦</i><span>تسليم لحد الباب</span><i>✦</i>
+  </div>
+</div>
+
+<section class="section fleet" id="fleet" style="background-image:url('assets/fleet-bg.jpg')">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head reveal-up">
       <p class="eyebrow">أسطولنا</p>
       <h2>سيارات <span class="gold-text">تليق بك</span></h2>
+      <p class="lead">اختر السيارة التي تناسب مناسبتك، ونتكفل بالباقي.</p>
     </div>
     <div class="grid cars">
-      <article class="card car">
+      <article class="car-card tilt reveal-up">
         <div class="car-badge">الأكثر طلباً</div>
+        <div class="car-model">ESCALADE</div>
         <h3>Cadillac Escalade</h3>
         <p>فخامة ومساحة واسعة لرحلاتك الخاصة والمناسبات.</p>
         <ul class="specs"><li>7 مقاعد</li><li>أوتوماتيك</li><li>تأمين شامل</li></ul>
-        <a class="btn btn-gold small" href="https://wa.me/963998271271?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20Cadillac%20Escalade" target="_blank" rel="noopener">احجز الآن</a>
+        <a class="btn btn-gold small" href="https://wa.me/963998271271?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20Cadillac%20Escalade" target="_blank" rel="noopener"><span>احجز الآن</span></a>
       </article>
-      <article class="card car">
+      <article class="car-card tilt reveal-up delay-1">
+        <div class="car-model">YUKON</div>
         <h3>GMC Yukon</h3>
         <p>قوة وراحة عالية، مثالية للعائلات والطرق الطويلة.</p>
         <ul class="specs"><li>7–8 مقاعد</li><li>أوتوماتيك</li><li>تأمين شامل</li></ul>
-        <a class="btn btn-gold small" href="https://wa.me/963998271271?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20GMC%20Yukon" target="_blank" rel="noopener">احجز الآن</a>
+        <a class="btn btn-gold small" href="https://wa.me/963998271271?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20GMC%20Yukon" target="_blank" rel="noopener"><span>احجز الآن</span></a>
       </article>
-      <article class="card car">
+      <article class="car-card tilt reveal-up delay-2">
+        <div class="car-badge alt">VIP</div>
+        <div class="car-model">DENALI</div>
         <h3>GMC Denali</h3>
         <p>حضور فاخر وتجهيزات متكاملة لأرقى الإطلالات.</p>
         <ul class="specs"><li>فئة VIP</li><li>أوتوماتيك</li><li>تأمين شامل</li></ul>
-        <a class="btn btn-gold small" href="https://wa.me/963998271271?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20GMC%20Denali" target="_blank" rel="noopener">احجز الآن</a>
+        <a class="btn btn-gold small" href="https://wa.me/963998271271?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20GMC%20Denali" target="_blank" rel="noopener"><span>احجز الآن</span></a>
       </article>
     </div>
   </div>
 </section>
 
-<section class="section alt" id="services">
+<section class="section" id="services">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head reveal-up">
       <p class="eyebrow">خدماتنا</p>
       <h2>كل ما <span class="gold-text">تحتاجه</span> في مكان واحد</h2>
     </div>
     <div class="grid three">
-      <article class="card">
-        <div class="icon">🚗</div>
-        <h3>تأجير يومي وشهري</h3>
-        <p>خيارات مرنة للأيام القليلة أو للإيجار الطويل بأسعار تنافسية.</p>
-      </article>
-      <article class="card">
-        <div class="icon">🛡️</div>
-        <h3>تأمين شامل</h3>
-        <p>جميع سياراتنا مؤمنة تأميناً شاملاً لراحة بالك في كل طريق.</p>
-      </article>
-      <article class="card">
-        <div class="icon">✈️</div>
-        <h3>استلام من المطار أو الفندق</h3>
-        <p>نوصل السيارة إلى المكان الذي تحدده في الوقت المناسب لك.</p>
-      </article>
-      <article class="card">
-        <div class="icon">🎩</div>
-        <h3>سائق خاص</h3>
-        <p>سائق محترف لمرافقتك في المناسبات والجولات الخاصة.</p>
-      </article>
-      <article class="card">
-        <div class="icon">📱</div>
-        <h3>حجز سريع</h3>
-        <p>احجز في دقيقة عبر واتساب، وسنؤكد لك التفاصيل فوراً.</p>
-      </article>
-      <article class="card">
-        <div class="icon">🔧</div>
-        <h3>صيانة مستمرة</h3>
-        <p>سيارات مفحوصة ونظيفة بشكل دوري لتجربة قيادة مثالية.</p>
-      </article>
+      <article class="card reveal-up"><div class="icon">🚗</div><h3>تأجير يومي وشهري</h3><p>خيارات مرنة للأيام القليلة أو للإيجار الطويل بأسعار تنافسية.</p></article>
+      <article class="card reveal-up delay-1"><div class="icon">🛡️</div><h3>تأمين شامل</h3><p>جميع سياراتنا مؤمنة تأميناً شاملاً لراحة بالك في كل طريق.</p></article>
+      <article class="card reveal-up delay-2"><div class="icon">✈️</div><h3>استلام من المطار أو الفندق</h3><p>نوصل السيارة إلى المكان الذي تحدده في الوقت المناسب لك.</p></article>
+      <article class="card reveal-up"><div class="icon">🎩</div><h3>سائق خاص</h3><p>سائق محترف لمرافقتك في المناسبات والجولات الخاصة.</p></article>
+      <article class="card reveal-up delay-1"><div class="icon">📱</div><h3>حجز سريع</h3><p>احجز في دقيقة عبر واتساب، وسنؤكد لك التفاصيل فوراً.</p></article>
+      <article class="card reveal-up delay-2"><div class="icon">🔧</div><h3>صيانة مستمرة</h3><p>سيارات مفحوصة ونظيفة بشكل دوري لتجربة قيادة مثالية.</p></article>
     </div>
   </div>
 </section>
 
-<section class="section" id="why">
+<section class="section alt" id="why">
   <div class="container split">
-    <div>
+    <div class="reveal-left">
       <p class="eyebrow">لماذا شمس؟</p>
       <h2>الثقة التي <span class="gold-text">تستحقها</span></h2>
-      <p class="lead">منذ انطلاقتنا ونحن نبني علاقتنا مع عملائنا على الشفافية والالتزام. نقدم سيارات حديثة، وأسعاراً واضحة بلا رسوم مخفية، وفريقاً يهتم بأدق التفاصيل.</p>
+      <p class="lead">منذ انطلاقتنا ونحن نبني علاقتنا مع عملائنا على الشفافية والالتزام. أسعار واضحة بلا رسوم مخفية، وسيارات حديثة، وفريق يهتم بأدق التفاصيل.</p>
       <ul class="checks">
-        <li>أسعار واضحة بدون رسوم خفية</li>
-        <li>سيارات حديثة ونظيفة دائماً</li>
-        <li>تأمين شامل على جميع السيارات</li>
-        <li>دعم مباشر عبر واتساب</li>
+        <li><span>أسعار واضحة بدون رسوم خفية</span></li>
+        <li><span>سيارات حديثة ونظيفة دائماً</span></li>
+        <li><span>تأمين شامل على جميع السيارات</span></li>
+        <li><span>دعم مباشر عبر واتساب</span></li>
       </ul>
     </div>
-    <div class="quote-card">
-      <p>"القيادة ليست مجرد وصول إلى وجهة، بل تجربة تُعاش."</p>
-      <span>— فريق شمس</span>
+    <div class="quote-wrap reveal-right">
+      <div class="quote-card">
+        <img src="assets/logo.jpg" alt="" class="quote-logo">
+        <p>"القيادة ليست مجرد وصول إلى وجهة، بل تجربة تُعاش."</p>
+        <span>— فريق شمس</span>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section alt" id="locations">
+<section class="section" id="locations">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head reveal-up">
       <p class="eyebrow">فروعنا</p>
       <h2>نخدمك في <span class="gold-text">دمشق</span></h2>
     </div>
     <div class="grid three">
-      <article class="card location"><h3>📍 دمشق</h3><p>خدمة تأجير وتسليم في مختلف أحياء المدينة.</p></article>
-      <article class="card location"><h3>📍 أبو رمانة</h3><p>فرعنا في قلب أبو رمانة لاستلام سريع وسهل.</p></article>
-      <article class="card location"><h3>📍 ساحة النجمة</h3><p>موقعنا قرب ساحة النجمة لخدمتك في أي وقت.</p></article>
+      <article class="card location reveal-up"><div class="loc-num">01</div><h3>دمشق</h3><p>خدمة تأجير وتسليم في مختلف أحياء المدينة.</p></article>
+      <article class="card location reveal-up delay-1"><div class="loc-num">02</div><h3>أبو رمانة</h3><p>فرعنا في قلب أبو رمانة لاستلام سريع وسهل.</p></article>
+      <article class="card location reveal-up delay-2"><div class="loc-num">03</div><h3>ساحة النجمة</h3><p>موقعنا قرب ساحة النجمة لخدمتك في أي وقت.</p></article>
     </div>
   </div>
 </section>
 
 <section class="section cta-band" id="contact">
   <div class="container center">
-    <h2>جاهز لتجربتك <span class="gold-text">القادمة؟</span></h2>
-    <p class="lead">تواصل معنا الآن وسنجهز لك السيارة المناسبة.</p>
-    <div class="cta-row center-row">
-      <a class="btn btn-gold" href="https://wa.me/963998271271" target="_blank" rel="noopener">واتساب: 00963998271271</a>
-      <a class="btn btn-outline" href="https://www.instagram.com/shams.rentcars" target="_blank" rel="noopener">إنستغرام</a>
+    <img src="assets/logo.jpg" alt="" class="cta-logo reveal-up">
+    <h2 class="reveal-up">جاهز لتجربتك <span class="gold-text">القادمة؟</span></h2>
+    <p class="lead reveal-up delay-1">تواصل معنا الآن وسنجهز لك السيارة المناسبة.</p>
+    <div class="cta-row center-row reveal-up delay-2">
+      <a class="btn btn-gold magnetic" href="https://wa.me/963998271271" target="_blank" rel="noopener"><span>واتساب: 00963998271271</span></a>
+      <a class="btn btn-outline" href="https://www.instagram.com/shams.rentcars" target="_blank" rel="noopener"><span>إنستغرام</span></a>
     </div>
   </div>
 </section>
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <img src="assets/logo.jpg" alt="Shams Rent Cars">
-    <p>© <span id="year"></span> Shams Rent Cars — شمس لتأجير السيارات الفخمة</p>
+    <div class="footer-brand">
+      <img src="assets/logo.jpg" alt="Shams Rent Cars">
+      <p>شمس لتأجير السيارات الفخمة<br><small>Shams Rent Cars</small></p>
+    </div>
+    <p class="copy">© <span id="year"></span> جميع الحقوق محفوظة</p>
     <a href="#top" class="back-top">↑ للأعلى</a>
   </div>
 </footer>
 
-<a class="whatsapp-float" href="https://wa.me/963998271271" target="_blank" rel="noopener" aria-label="واتساب">💬</a>
+<a class="whatsapp-float" href="https://wa.me/963998271271" target="_blank" rel="noopener" aria-label="واتساب"><span>💬</span></a>
 
 <script src="script.js"></script>
 </body>
